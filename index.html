@@ -132,7 +132,8 @@ h3 { font-size: 18px; margin: 0 0 4px; }
 @media (max-width: 640px) { .job { grid-template-columns: 1fr; gap: 4px; } }
 
 /* Projeler */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 20px; display: flex; flex-direction: column; gap: 10px;
@@ -147,6 +148,9 @@ h3 { font-size: 18px; margin: 0 0 4px; }
 .skills div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 .skills h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
 @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } }
+.pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 0; }
+.pills .label { color: var(--muted); font-size: 15px; font-weight: 600; margin-right: 4px; min-width: 150px; }
+.pills .tag { font-size: 14px; padding: 5px 12px; }
 
 .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .edu div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
@@ -164,6 +168,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="brand" href="#top">Alperen Şimşek</a>
     <ul>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#volunteering">Volunteering</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#education">Education</a></li>
@@ -231,14 +236,30 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </ul>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="volunteering">
+    <div class="wrap">
+      <h2>Volunteering</h2>
 
       <article class="job">
-        <div class="when">2021 – 2023<br>Bursa, Türkiye</div>
+        <div class="when">Oct 2021 – Jun 2023<br>Bursa, Türkiye</div>
         <div>
-          <h3>Student Representative &amp; Community President</h3>
-          <p class="org">Uludag University, Department of Mathematics</p>
+          <h3>Student Representative</h3>
+          <p class="org">Department of Mathematics, Uludag University</p>
           <ul>
             <li>Handled exam and course documentation and communication for 600+ students.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="when">Sep 2021 – Jul 2022<br>Bursa, Türkiye</div>
+        <div>
+          <h3>Community President</h3>
+          <p class="org">Uludag University Mathematics Students Society</p>
+          <ul>
             <li>Organised sprint-style meetings with Kanban for a 280+ member student society.</li>
           </ul>
         </div>
@@ -283,7 +304,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="skills">
         <div>
           <h3>Programming &amp; data</h3>
-          <p>Python · SQL · JavaScript · Excel (VBA, macros, VLOOKUP) · Power BI · ChatGPT · Claude Code</p>
+          <p>Python · JavaScript · Excel (VBA, macros, VLOOKUP) · ChatGPT · Claude Code</p>
         </div>
         <div>
           <h3>Tools</h3>
@@ -294,8 +315,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p>Root cause analysis (5 Whys) · Process improvement · AI-assisted development · CI/CD · Agile/Kanban</p>
         </div>
       </div>
-      <p style="color:var(--muted);margin:18px 0 0">Currently learning: Databricks · pandas · NumPy</p>
-      <p style="color:var(--muted);margin:6px 0 0">Languages: English (B2) · Turkish (native) · Polish (A2)</p>
+      <div class="pills" aria-label="Currently learning">
+        <span class="label">Currently learning</span>
+        <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Databricks</span><span class="tag">pandas</span><span class="tag">NumPy</span>
+      </div>
+      <div class="pills" aria-label="Languages">
+        <span class="label">Languages</span>
+        <span class="tag">English (B2)</span><span class="tag">Turkish (native)</span><span class="tag">Polish (A2)</span>
+      </div>
     </div>
   </section>
 
